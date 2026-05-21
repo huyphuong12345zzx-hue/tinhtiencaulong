@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản Lý Club Cầu Lông</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <h1>Quản Lý Club Cầu Lông</h1>
+      <p>Tối ưu nhập liệu, tính tiền và lưu sổ quỹ nhanh chóng.</p>
+    </header>
+
+    <section class="card">
+      <h2>Setup Sổ Cái Google Sheet</h2>
+      <label for="sheetApiUrl">Google Apps Script URL</label>
+      <input id="sheetApiUrl" type="url" placeholder="https://script.google.com/..." />
+    </section>
+
+    <section class="card">
+      <h2>Nhập liệu & Cài đặt buổi đánh</h2>
+      <label for="attendanceText">Dán điểm danh Meta AI</label>
+      <textarea id="attendanceText" rows="9" placeholder="Dán nội dung Meta AI tại đây..."></textarea>
+
+      <div class="grid2">
+        <div>
+          <label for="playDate">Ngày đánh</label>
+          <input id="playDate" type="date" />
+        </div>
+        <div>
+          <label for="dayType">Loại buổi</label>
+          <select id="dayType">
+            <option value="thu3">Cố định: Thứ 3 (2 sân - 400.000)</option>
+            <option value="thu6">Cố định: Thứ 6 (1 sân - 200.000)</option>
+            <option value="custom">Buổi phát sinh (tùy chỉnh tiền sân)</option>
+          </select>
+        </div>
+      </div>
+
+      <input id="customCourtFee" type="number" min="0" step="1000" placeholder="Nhập tiền sân phát sinh" />
+
+      <label for="shuttleCount">Số quả cầu đã dùng (305.000/12 quả)</label>
+      <input id="shuttleCount" type="number" min="0" step="1" value="0" />
+
+      <div class="guest-box">
+        <h3>Khách vãng lai ngoài danh sách (nếu có)</h3>
+        <div class="grid2">
+          <div>
+            <label for="guestMale">Số Nam vãng lai</label>
+            <input id="guestMale" type="number" min="0" step="1" value="0" />
+          </div>
+          <div>
+            <label for="guestFemale">Số Nữ vãng lai</label>
+            <input id="guestFemale" type="number" min="0" step="1" value="0" />
+          </div>
+        </div>
+      </div>
+
+      <p id="dayHint" class="hint"></p>
+      <p id="error" class="error"></p>
+
+      <div class="actions two-col">
+        <button id="calculateBtn" type="button"><span id="calcText">TÍNH TOÁN</span><span id="calcLoading" class="loading">ĐANG TÍNH...</span></button>
+        <button id="sheetBtn" type="button" disabled>Lưu vào Sổ Quỹ</button>
+      </div>
+    </section>
+
+    <section class="card result-card" id="previewCard">
+      <h2>Kết quả xem nhanh</h2>
+      <div id="resultPreview" class="result-preview"></div>
+    </section>
+
+    <section class="card">
+      <h2>Quản lý danh sách đội</h2>
+      <form id="memberForm" class="member-form">
+        <div>
+          <label for="memberName">Tên thành viên</label>
+          <input id="memberName" type="text" placeholder="Nhập tên thành viên" />
+        </div>
+        <div>
+          <label for="memberGender">Giới tính</label>
+          <select id="memberGender">
+            <option value="Nam">Nam</option>
+            <option value="Nữ">Nữ</option>
+          </select>
+        </div>
+        <div>
+          <label for="memberTag">Phân loại</label>
+          <select id="memberTag">
+            <option value="Cố định">Cố định</option>
+            <option value="Thường" selected>Thường</option>
+            <option value="Vãng lai">Vãng lai</option>
+          </select>
+        </div>
+        <div class="member-form-action">
+          <button id="addMemberBtn" type="submit">Thêm thành viên</button>
+        </div>
+      </form>
+
+      <div id="memberRegistryList" class="member-registry-list"></div>
+    </section>
+
+    <section class="card">
+      <h2>Thành viên tham gia theo buổi</h2>
+      <div id="memberCards" class="member-cards"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
